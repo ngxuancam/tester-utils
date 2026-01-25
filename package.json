@@ -1,0 +1,47 @@
+{
+  "name": "tester-utils",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun --hot src/index.ts",
+    "build": "bun build ./src/index.html --outdir=dist --sourcemap --target=browser --minify --define:process.env.NODE_ENV='\"production\"' --env='BUN_PUBLIC_*'",
+    "start": "NODE_ENV=production bun src/index.ts",
+    "format": "prettier --write \"src/**/*.{ts,tsx,css,json}\" && bun scripts/strip-newline.ts",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx,css,json}\"",
+    "strip-newline": "bun scripts/strip-newline.ts"
+  },
+  "dependencies": {
+    "@fingerprintjs/fingerprintjs": "^5.0.1",
+    "@mantine/core": "^8.3.13",
+    "@mantine/dropzone": "^8.3.13",
+    "@mantine/form": "^8.3.13",
+    "@mantine/hooks": "^8.3.13",
+    "@mantine/notifications": "^8.3.13",
+    "@monaco-editor/react": "^4.7.0",
+    "@tabler/icons-react": "^3.36.1",
+    "canvas": "^3.2.1",
+    "cronstrue": "^3.9.0",
+    "dashjs": "^5.1.1",
+    "dexie": "^4.2.1",
+    "dexie-react-hooks": "^4.2.0",
+    "fast-xml-parser": "^5.3.3",
+    "hls.js": "^1.6.15",
+    "js-yaml": "^4.1.1",
+    "jszip": "^3.10.1",
+    "jwt-decode": "^4.0.0",
+    "lorem-ipsum": "^2.0.8",
+    "react": "^19",
+    "react-dom": "^19",
+    "sharp": "^0.34.5"
+  },
+  "devDependencies": {
+    "@trivago/prettier-plugin-sort-imports": "^6.0.2",
+    "@types/bun": "latest",
+    "@types/js-yaml": "^4.0.9",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "prettier": "^3.8.1",
+    "prettier-plugin-tailwindcss": "^0.7.2"
+  }
+}
