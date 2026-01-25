@@ -1,13 +1,14 @@
 {
   "name": "tester-utils",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "concurrently -k -n \"api,vite\" -c \"cyan,magenta\" \"bun run dev:server\" \"bun run dev:vite\"",
-    "dev:vite": "bunx --bun vite",
-    "dev:server": "bun --hot src/server.ts",
-    "build": "bunx --bun vite build",
+    "dev": "bun --hot src/server.ts",
+    "build": "bun scripts/build.ts",
+    "build:up": "bun scripts/build.ts --up",
+    "build:minor": "bun scripts/build.ts --minor",
+    "build:major": "bun scripts/build.ts --major",
     "preview": "bunx --bun vite preview",
     "start": "NODE_ENV=production bun src/server.ts",
     "format": "prettier --write \"src/**/*.{ts,tsx,css,json}\" \"*.{ts,json,html}\" && bun scripts/strip-newline.ts",
@@ -46,6 +47,7 @@
     "@types/react-dom": "^19",
     "@vitejs/plugin-react": "^5.1.2",
     "concurrently": "^9.2.1",
+    "lightningcss": "^1.31.1",
     "prettier": "^3.8.1",
     "prettier-plugin-tailwindcss": "^0.7.2",
     "vite": "^7.3.1"
