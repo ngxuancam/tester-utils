@@ -4,10 +4,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "bun --hot src/index.ts",
-    "build": "bun build ./src/index.html --outdir=dist --sourcemap --target=browser --minify --define:process.env.NODE_ENV='\"production\"' --env='BUN_PUBLIC_*'",
-    "start": "NODE_ENV=production bun src/index.ts",
-    "format": "prettier --write \"src/**/*.{ts,tsx,css,json}\" && bun scripts/strip-newline.ts",
+    "dev": "concurrently -k -n \"api,vite\" -c \"cyan,magenta\" \"bun run dev:server\" \"bun run dev:vite\"",
+    "dev:vite": "bunx --bun vite",
+    "dev:server": "bun --hot src/server.ts",
+    "build": "bunx --bun vite build",
+    "preview": "bunx --bun vite preview",
+    "start": "NODE_ENV=production bun src/server.ts",
+    "format": "prettier --write \"src/**/*.{ts,tsx,css,json}\" \"*.{ts,json,html}\" && bun scripts/strip-newline.ts",
     "format:check": "prettier --check \"src/**/*.{ts,tsx,css,json}\"",
     "strip-newline": "bun scripts/strip-newline.ts"
   },
@@ -41,7 +44,10 @@
     "@types/js-yaml": "^4.0.9",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^5.1.2",
+    "concurrently": "^9.2.1",
     "prettier": "^3.8.1",
-    "prettier-plugin-tailwindcss": "^0.7.2"
+    "prettier-plugin-tailwindcss": "^0.7.2",
+    "vite": "^7.3.1"
   }
 }

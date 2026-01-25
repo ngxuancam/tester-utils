@@ -13,7 +13,6 @@ import {
   getWorkspaces,
   updateNote,
 } from './db';
-import index from './index.html';
 import type { DownloadOptions } from './utils/youtube';
 import {
   downloadYouTubeVideo,
@@ -23,13 +22,13 @@ import {
 } from './utils/youtube';
 
 const server = serve({
-  port: parseInt(process.env.PORT || '3000', 10),
+  port: parseInt(process.env.PORT || '3001', 10),
   routes: {
     // Static files for PWA
     '/sw.js': new Response(await Bun.file('public/sw.js').text(), {
       headers: { 'Content-Type': 'application/javascript' },
     }),
-    '/public/manifest.json': new Response(
+    '/manifest.json': new Response(
       await Bun.file('public/manifest.json').text(),
       {
         headers: { 'Content-Type': 'application/json' },
@@ -43,9 +42,6 @@ const server = serve({
       }
       return new Response('Not found', { status: 404 });
     },
-
-    // Serve index.html for all unmatched routes
-    '/*': index,
 
     // Auth endpoints
     '/api/auth/identify': {
@@ -283,7 +279,7 @@ const server = serve({
           const ytDlpAvailable = await isYtDlpAvailable();
           return Response.json({
             ytDlpAvailable,
-            cobaltApiAvailable: true, // Cobalt is always available (it's a public API)
+            cobaltApiAvailable: true,
           });
         } catch (error) {
           return Response.json({ error: String(error) }, { status: 500 });
@@ -293,13 +289,13 @@ const server = serve({
 
     // Legacy hello endpoint for backward compatibility
     '/api/hello': {
-      async GET(req) {
+      async GET() {
         return Response.json({
           message: 'Hello, world!',
           method: 'GET',
         });
       },
-      async PUT(req) {
+      async PUT() {
         return Response.json({
           message: 'Hello, world!',
           method: 'PUT',
@@ -314,14 +310,6 @@ const server = serve({
       });
     },
   },
-
-  development: process.env.NODE_ENV !== 'production' && {
-    // Enable browser hot reloading in development
-    hmr: true,
-
-    // Echo console logs from the browser to the server
-    console: true,
-  },
 });
 
-console.log(`🚀 Server running at ${server.url}`);
+console.log(`🚀 API Server running at ${server.url}`);

@@ -57,7 +57,6 @@ import { YouTubePlayer } from './components/YouTubePlayer';
 import { TesterToolkit } from './components/toolkit';
 import { usePWA } from './hooks';
 import logo from './logo.jpg';
-import reactLogo from './react.svg';
 
 type ToolId =
   | 'toolkit'
