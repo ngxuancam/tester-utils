@@ -29,7 +29,7 @@ const server = serve({
     '/sw.js': new Response(await Bun.file('public/sw.js').text(), {
       headers: { 'Content-Type': 'application/javascript' },
     }),
-    '/manifest.json': new Response(
+    '/public/manifest.json': new Response(
       await Bun.file('public/manifest.json').text(),
       {
         headers: { 'Content-Type': 'application/json' },
