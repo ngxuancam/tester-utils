@@ -1,0 +1,27 @@
+{
+  "name": "Tester Utils",
+  "short_name": "TesterUtils",
+  "description": "Developer toolkit with API tester, data transformer, security tools, and more",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#22c55e",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/icons/icon-192x192.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-192x192.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "maskable"
+    }
+  ],
+  "categories": ["developer", "utilities", "productivity"],
+  "screenshots": [],
+  "prefer_related_applications": false
+}

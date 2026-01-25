@@ -8,3 +8,6 @@ export {
   useFileStorage,
   useSearch,
 } from './useToolkit';
+
+export { useApiTester } from './useApiTester';
+export { usePWA } from './usePWA';

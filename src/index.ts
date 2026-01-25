@@ -25,6 +25,25 @@ import {
 const server = serve({
   port: parseInt(process.env.PORT || '3000', 10),
   routes: {
+    // Static files for PWA
+    '/sw.js': new Response(await Bun.file('public/sw.js').text(), {
+      headers: { 'Content-Type': 'application/javascript' },
+    }),
+    '/manifest.json': new Response(
+      await Bun.file('public/manifest.json').text(),
+      {
+        headers: { 'Content-Type': 'application/json' },
+      }
+    ),
+    '/icons/*': async (req) => {
+      const path = new URL(req.url).pathname;
+      const file = Bun.file(`public${path}`);
+      if (await file.exists()) {
+        return new Response(file);
+      }
+      return new Response('Not found', { status: 404 });
+    },
+
     // Serve index.html for all unmatched routes
     '/*': index,
 

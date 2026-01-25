@@ -5,6 +5,7 @@ import {
   AppShell,
   Badge,
   Burger,
+  Button,
   Group,
   Image,
   Kbd,
@@ -23,19 +24,24 @@ import { useDisclosure, useHotkeys } from '@mantine/hooks';
 
 import FingerprintJS from '@fingerprintjs/fingerprintjs';
 import {
+  IconApps,
   IconBraces,
   IconBrandYoutube,
   IconClock,
   IconCode,
   IconDeviceTv,
+  IconDownload,
   IconLock,
   IconMoon,
   IconPalette,
+  IconRefresh,
   IconSearch,
   IconShieldLock,
   IconSun,
   IconTools,
   IconTransform,
+  IconWifi,
+  IconWifiOff,
 } from '@tabler/icons-react';
 
 import { APITester } from './APITester.tsx';
@@ -43,12 +49,14 @@ import { DataTransformer } from './components/DataTransformer';
 import { JSONFormatter } from './components/JSONFormatter';
 import { JWTDecoder } from './components/JWTDecoder';
 import { MediaBranding } from './components/MediaBranding';
+import { PWAIconGenerator } from './components/PWAIconGenerator';
 import { PerformanceHelpers } from './components/PerformanceHelpers';
 import { SecurityHub } from './components/SecurityHub';
 import { StreamPlayer } from './components/StreamPlayer';
 import { YouTubePlayer } from './components/YouTubePlayer';
 import { TesterToolkit } from './components/toolkit';
-import logo from './logo.svg';
+import { usePWA } from './hooks';
+import logo from './logo.jpg';
 import reactLogo from './react.svg';
 
 type ToolId =
@@ -63,7 +71,8 @@ type ToolId =
   | 'api'
   | 'transformer'
   | 'security'
-  | 'performance';
+  | 'performance'
+  | 'pwa-icons';
 
 interface Tool {
   id: ToolId;
@@ -133,6 +142,12 @@ const tools: Tool[] = [
     icon: <IconCode size={20} />,
     description: 'Test API endpoints',
   },
+  {
+    id: 'pwa-icons',
+    label: 'PWA Icon Generator',
+    icon: <IconApps size={20} />,
+    description: 'Generate PWA & favicon icons',
+  },
 ];
 
 export function App() {
@@ -143,6 +158,7 @@ export function App() {
     useDisclosure(false);
   const [searchQuery, setSearchQuery] = useState('');
   const { colorScheme, toggleColorScheme } = useMantineColorScheme();
+  const { isOnline, canInstall, updateAvailable, install, reload } = usePWA();
 
   // Global search hotkey (Cmd/Ctrl + K)
   useHotkeys([['mod+k', () => openSearch()]]);
@@ -213,6 +229,8 @@ export function App() {
         return <MediaBranding />;
       case 'api':
         return <APITester />;
+      case 'pwa-icons':
+        return <PWAIconGenerator />;
       default:
         return <TesterToolkit />;
     }
@@ -292,13 +310,6 @@ export function App() {
               />
               <Group gap="sm">
                 <Image src={logo} alt="Bun" h={40} w={40} />
-                <Image
-                  src={reactLogo}
-                  alt="React"
-                  h={40}
-                  w={40}
-                  style={{ animation: 'spin 20s linear infinite' }}
-                />
               </Group>
               <Stack gap={0}>
                 <Title order={3}>Tester Utils</Title>
@@ -309,6 +320,41 @@ export function App() {
             </Group>
 
             <Group gap="xs">
+              {/* Offline indicator */}
+              {!isOnline && (
+                <Tooltip label="You are offline">
+                  <Badge
+                    color="orange"
+                    variant="light"
+                    leftSection={<IconWifiOff size={12} />}>
+                    Offline
+                  </Badge>
+                </Tooltip>
+              )}
+
+              {/* Update available */}
+              {updateAvailable && (
+                <Tooltip label="New version available">
+                  <Button
+                    size="xs"
+                    variant="light"
+                    color="green"
+                    leftSection={<IconRefresh size={14} />}
+                    onClick={reload}>
+                    Update
+                  </Button>
+                </Tooltip>
+              )}
+
+              {/* Install PWA */}
+              {canInstall && (
+                <Tooltip label="Install as app">
+                  <ActionIcon variant="subtle" size="lg" onClick={install}>
+                    <IconDownload size={20} />
+                  </ActionIcon>
+                </Tooltip>
+              )}
+
               <Tooltip label="Search (Ctrl+K)">
                 <ActionIcon variant="subtle" size="lg" onClick={openSearch}>
                   <IconSearch size={20} />
@@ -354,13 +400,6 @@ export function App() {
         </AppShell.Navbar>
 
         <AppShell.Main>{renderContent()}</AppShell.Main>
-
-        <style>{`
-        @keyframes spin {
-          from { transform: rotate(0deg); }
-          to { transform: rotate(360deg); }
-        }
-      `}</style>
       </AppShell>
     </>
   );
